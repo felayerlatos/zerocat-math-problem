@@ -6,3 +6,4 @@ SI for math
 - [中文版：两周铺路，几小时被铲飞](./endgame-story.zh-CN.md)
 - [English: Two Weeks of Groundwork, a Few Hours to Crack It](./endgame-story.en.md)
 - [研究札记：从王后与王车残局到通理](./endgame-general-methods.zh-CN.md)
+- [Research note: From Queen and Rook Endgames to General Theorems](./endgame-general-methods.en.md)
