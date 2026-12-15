@@ -2,6 +2,25 @@
 
 [简体中文](./endgame-general-methods.zh-CN.md)
 
+## December 15, 2026 update | Orbit: one model for both mating clocks
+
+The first reusable theorem is in place. A225551 originally asked how long the slowest queen ending takes. Now take one legal White-to-move placement, put the queen or rook on the same square, and call their shortest forced mate times $q$ and $p$, counting White moves only. Sample uniformly from the labeled legal queen positions, without identifying symmetries. The new result answers a whole family of joint questions about the two clocks.
+
+**The theorem.** For any integer coefficients $(a,b,c)$, not all zero, the probability of $ap+bq+cn>0$ has an exactly computable rational limit. Lean proves that the evaluator returns that limit (`Prism.predict_correct`). Either choice on the tie boundary is covered by the uniform error bound $178848336/n$ for $n\ge401$ (`Prism.uniform`). The constant is large, so this is not a claim of tight accuracy on small boards.
+
+**Why a new question no longer needs a new board sweep.** First, approximate the two clocks by piecewise-linear functions with provably bounded errors. Then use reflection to reduce the leading term to four coordinates and partition the joint domain into 966 four-dimensional simplices. For a new linear comparison, evaluate it at the five vertices of each simplex and compute the cut volume exactly. The two times come from the same position: subtracting the two worst cases or treating the clocks as independent would answer a different question.
+
+| Verified application | Limiting probability | Lean entry point |
+| --- | ---: | --- |
+| Replacing the rook with a queen saves more White moves than half the side length | $152033731/214016000\approx71.04\%$ | Complement of `Prism.halfway` |
+| From the same placement, the rook takes at least twice as long as the queen | $21678594111507035513/124749756751335206400\approx17.38\%$ | `Prism.doubled` |
+
+Two separate proofs go further. On square boards of side at least 33, a queen can be slower, but only by changing 2 moves to 3, 2 to 4, or 3 to 4; there are exactly $56n-96$ such labeled positions. The rook inset conjecture below also has an exact version (`Orbit.complete`): for $n\ge25$, moving the admissible starting region for the white king inward saves one move per layer, with extra residue-dependent corrections confined to the innermost two layers. Neither result is an inference from a limiting probability.
+
+**Verification scope.** The local Orbit archive passed Lean 4.33.1 in three stages: 374 modules built from source, then 52 and 16 more in incremental builds, for 442 modules in total. For this update, we checked the receipts, 55 entry points, and the determinants and vertex values of all 966 simplices. We did not rebuild the entire archive again. The reusable theorem concerns these queen and rook clocks; it does not settle arbitrary pieces, boards, or small-probability tail events. The original research agenda follows.
+
+---
+
 The exact formulas for A225551 (king and queen versus king) and A225552 (king and rook versus king) have both been proved in Lean. Our next goal is to prove general theorems: to isolate the methods that worked in these two problems and see whether they can solve unfamiliar games. We'll keep the remaining variants as test cases and adapt the existing proofs when a variant can distinguish between two competing explanations.
 
 ## 1. What the two problems have in common

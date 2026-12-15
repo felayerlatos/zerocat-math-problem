@@ -7,3 +7,5 @@ SI for math
 - [English: Two Weeks of Groundwork, a Few Hours to Crack It](./endgame-story.en.md)
 - [研究札记：从王后与王车残局到通理](./endgame-general-methods.zh-CN.md)
 - [Research note: From Queen and Rook Endgames to General Theorems](./endgame-general-methods.en.md)
+
+**Orbit update / 通理进展：** [中文](./endgame-general-methods.zh-CN.md) · [English](./endgame-general-methods.en.md). One Lean-verified evaluator now covers linear comparisons of the queen and rook mating clocks.
