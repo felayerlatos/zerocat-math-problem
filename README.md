@@ -1,6 +1,10 @@
 # zerocat-math-problem
 SI for math
 
+## Current research / 当前研究主线
+
+[近似计算与通信复杂度 / Approximation and communication complexity](./research/finite-precision/README.md)：四份英文 PDF，可直接打开。 / Four PDFs, readable directly on GitHub.
+
 ## Endgame research stories / 残局研究小记
 
 - [中文版：两周铺路，几小时被铲飞](./endgame-story.zh-CN.md)
